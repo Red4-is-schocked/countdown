@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>dee2ja's birthday</title>
+<title>dee2ja's birthay</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Georgia,"Times New Roman",serif;color:#fff}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-#lock{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 50%,#26050a 0%,#0a0204 55%,#000 100%)}
+#lock{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,4vh,40px);padding:24px;background:radial-gradient(ellipse at 50% 50%,#26050a 0%,#0a0204 55%,#000 100%)}
+#sleep{width:clamp(150px,34vw,300px);max-height:34vh;object-fit:contain;mix-blend-mode:screen;image-rendering:pixelated;pointer-events:none}
 #clock{display:flex;align-items:flex-start;gap:clamp(8px,2.6vw,30px);font-family:"Didot","Bodoni MT","Playfair Display",Georgia,serif}
 .unit{text-align:center;min-width:clamp(52px,14vw,130px)}
 .unit b{display:block;font-weight:400;font-size:clamp(34px,11vw,110px);line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff7e2 0%,#e3c27a 50%,#8f6b2b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(214,165,70,.28))}
@@ -39,6 +40,7 @@ button:hover{background:rgba(235,10,20,.5)}
 <iframe id="scene" data-src="lycoris.html" title="Lycoris"></iframe>
 
 <div id="lock">
+  <video id="sleep" src="sleep.mp4" autoplay muted loop playsinline preload="auto"></video>
   <div id="clock">
     <div class="unit"><b id="d">00</b><span>days</span></div><div class="sep">:</div>
     <div class="unit"><b id="h">00</b><span>hours</span></div><div class="sep">:</div>
@@ -50,16 +52,16 @@ button:hover{background:rgba(235,10,20,.5)}
 <div id="intro">
   <h1>Happy Birthday, Khadija</h1>
   <p>dee2ja, I made something for you</p>
-  <button id="open">Open your gift <3</button>
+  <button id="open">Open your gift</button>
 </div>
 
 <div id="hud"><h2>Happy Birthday, Khadija</h2><small>drag the screen to look around</small></div>
-<button id="letterBtn">💌 A letter for you</button>
+<button id="letterBtn">A letter for you</button>
 
 <div id="letter"><div id="card">
   <h3>Dear Khadija (dee2ja),</h3>
-  <p>                                                                                                                                                                                                                                                                                                              Happy birthday! happy birthday didijti wish you the best in ur life (jtmm) 3o9 ba l 190 3am manskhach bik wlaah (anbki) hada gift sghir kon kan bydi ndir ktr mn hadchi ndir wlkn ghi 9bli mni love u so muuch my home girl <3</p>
-  <p></p>
+  <p>encrypted message</p>
+  <p>later</p>
   <button id="close">Close</button>
 </div></div>
 
