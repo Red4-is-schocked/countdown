@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Birthday Khadija</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Georgia,"Times New Roman",serif;color:#fff}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#lock{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 50%,#26050a 0%,#0a0204 55%,#000 100%)}
+#clock{display:flex;align-items:flex-start;gap:clamp(8px,2.6vw,30px);font-family:"Didot","Bodoni MT","Playfair Display",Georgia,serif}
+.unit{text-align:center;min-width:clamp(52px,14vw,130px)}
+.unit b{display:block;font-weight:400;font-size:clamp(34px,11vw,110px);line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff7e2 0%,#e3c27a 50%,#8f6b2b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(214,165,70,.28))}
+.unit span{display:block;margin-top:clamp(8px,2vw,16px);font:clamp(9px,1.8vw,12px) Georgia,serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:rgba(227,194,122,.6)}
+.sep{font-size:clamp(28px,9vw,90px);line-height:1;color:rgba(227,194,122,.45);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.15}}
+#intro{display:none;position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#2a0208,#000 70%);transition:opacity 1.2s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro h1{margin:0;font-size:clamp(28px,6vw,54px);font-weight:400;letter-spacing:.04em}
+#intro p{margin:0;color:rgba(255,255,255,.65);font-size:clamp(15px,2.5vw,20px)}
+button{font:inherit;cursor:pointer;color:#fff;background:rgba(235,10,20,.25);border:1px solid rgba(255,110,110,.7);border-radius:999px;padding:12px 30px;font-size:18px;transition:background .3s}
+button:hover{background:rgba(235,10,20,.5)}
+#hud{position:fixed;left:0;right:0;top:max(18px,env(safe-area-inset-top));z-index:5;text-align:center;pointer-events:none;opacity:0;transition:opacity 2s 1s}
+#hud.on{opacity:1}
+#hud h2{margin:0;font-weight:400;font-size:clamp(20px,4vw,36px);letter-spacing:.05em;text-shadow:0 0 18px rgba(255,30,40,.8)}
+#hud small{display:block;margin-top:4px;color:rgba(255,255,255,.6);font-size:clamp(12px,2vw,15px)}
+#letterBtn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:6;display:none;padding:9px 20px;font-size:15px}
+#letter{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.7)}
+#letter.on{display:flex}
+#card{max-width:520px;max-height:88%;overflow:auto;padding:28px 26px;border:1px solid rgba(255,110,110,.5);border-radius:16px;background:rgba(20,0,3,.92);line-height:1.6;font-size:clamp(15px,2.4vw,18px)}
+#card h3{margin:0 0 12px;font-weight:400;font-size:22px}
+#card p{margin:0 0 12px}
+#card button{margin-top:6px;font-size:15px;padding:8px 22px}
+#credit{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;text-align:center;font:13px monospace;color:rgba(255,255,255,.45);pointer-events:none}
+</style>
+</head>
+<body>
+<iframe id="scene" data-src="lycoris.html" title="Lycoris"></iframe>
+
+<div id="lock">
+  <div id="clock">
+    <div class="unit"><b id="d">00</b><span>days</span></div><div class="sep">:</div>
+    <div class="unit"><b id="h">00</b><span>hours</span></div><div class="sep">:</div>
+    <div class="unit"><b id="m">00</b><span>min</span></div><div class="sep">:</div>
+    <div class="unit"><b id="s">00</b><span>sec</span></div>
+  </div>
+</div>
+
+<div id="intro">
+  <h1>Happy Birthday, Khadija</h1>
+  <p>dee2ja, I made something for you</p>
+  <button id="open">Open your gift 🎁</button>
+</div>
+
+<div id="hud"><h2>Happy Birthday, Khadija 🎂</h2><small>drag the screen to look around</small></div>
+<button id="letterBtn">💌 A letter for you</button>
+
+<div id="letter"><div id="card">
+  <h3>Dear Khadija (dee2ja),</h3>
+  <p>Happy birthday! Write your own message here: edit this text in index.html.</p>
+  <p>These flowers are for you.</p>
+  <button id="close">Close</button>
+</div></div>
+
+<div id="credit">from red4 to de2jaa</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PREVIEW=false; // set to true to test the gift before the date
+const TARGET=new Date(2027,4,31,0,0,0); // 31/05/2027 00:00 (month is 0-based)
+function unlock(){
+  $('lock').remove();$('intro').style.display='flex';
+  const f=$('scene');if(!f.src)f.src=f.dataset.src;
+}
+function tick(){
+  const left=TARGET-new Date();
+  if(PREVIEW||left<=0){unlock();return}
+  const p=n=>String(n).padStart(2,'0'),sec=Math.floor(left/1000);
+  $('d').textContent=p(Math.floor(sec/86400));$('h').textContent=p(Math.floor(sec%86400/3600));
+  $('m').textContent=p(Math.floor(sec%3600/60));$('s').textContent=p(sec%60);
+  setTimeout(tick,500);
+}
+tick();
+$('open').onclick=()=>{
+  $('intro').classList.add('gone');$('hud').classList.add('on');$('letterBtn').style.display='block';
+  const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
+  if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
+};
+$('letterBtn').onclick=()=>$('letter').classList.add('on');
+$('close').onclick=()=>$('letter').classList.remove('on');
+</script>
+</body>
+</html>
